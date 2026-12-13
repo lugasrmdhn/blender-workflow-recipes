@@ -9,7 +9,18 @@ metadata:
 
 # Workflow Recipes
 
-`S` = the skills folder. Every `.py` runs headless via `python S/blender-core/scripts/run_in_blender.py --blend F.blend S/<skill>/scripts/<x>.py -- ...`, or live via MCP import + `run()` (see `blender-core`). **Gate** = stop and fix before continuing. Save after every stage (`--save`).
+`S` = the skills folder. Every `.py` runs headless via `python S/blender-core/scripts/run_in_blender.py --blend F.blend S/<skill>/scripts/<x>.py -- ...`, or live via MCP import + `run()` (see `blender-core`). **Gate** = stop and fix before continuing. Save after every stage (`--save`). Note: steps that mention `generate_3d` / `import_asset` / `look` are live-MCP-only. Headless, replace them with a file import through `run_in_blender.py` and `review_shots.py` contact sheets — if neither is available, that stage is unverified, so say so at its gate.
+
+## House adaptation — how lugas works
+
+- Execute first, then report briefly in casual Indonesian. Never gate in-scope reversible work behind confirmation; ask only when an external fact is missing or a choice is consequential.
+- Anti-lalai: a deliverable is done only after the FINAL artifact itself is verified (opened / rendered / re-imported / measured). A log line or a sub-process claim is not evidence.
+- One task to completion before switching topics. Hand deliverables over by path in the report.
+- Never invent versions, prices, file paths or platform rules: check live, or state plainly that it's unverified.
+- Pick and combine whichever installed skills are optimal for the task without asking per skill; name the skills used in the report.
+- VM reality: Blender is NOT installed on this VM yet (lugas plans to rent a GPU). Treat local Blender execution as unavailable: prepare scripts/specs that are ready to run on the external/GPU machine, validate everything that can be validated without Blender, and state plainly what still needs a real Blender run. Scratch and render output go under `~/workspace`, never `/tmp` (512 MB tmpfs). One render at a time (1.5 shared CPU, 6 GB RAM, no GPU).
+- PATEN: lugas's project rule files override this skill on conflict. Flag the conflict to lugas instead of silently following the skill.
+- Every Gate in these recipes is lugas's anti-lalai rule in disguise: never skip a gate to save time, and never report a later stage done while an earlier gate is unverified. Report per-stage status with file paths.
 
 ## 1. Game prop, mid-poly (fast, no bake)
 1. Blockout at real scale (`blender-hardsurface-modeling`). Gate: `ob.dimensions` vs reference.
